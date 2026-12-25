@@ -1,10 +1,12 @@
 'use client';
 
 import {Search, X} from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
 import {useRouter} from 'next/navigation';
 import {useEffect, useRef} from 'react';
 import {CATEGORIES, OUTFITS, TONES, toneSlug} from '@/data/boutique';
+import {SHOP_BANNERS} from '@/data/looks';
 import {useStore} from '@/lib/store';
 import {OutfitCard} from './OutfitCard';
 
@@ -75,8 +77,18 @@ export function Shop({category: categorySlug, tone: toneParam, focusSearch}: Sho
   const row = (on: boolean) =>
     `flex min-h-10 items-center gap-3 text-base hover:text-ruby ${on ? 'font-semibold text-ruby' : ''}`;
   const all = !category && !tone;
+  const banner = SHOP_BANNERS[category?.slug ?? 'all'] ?? SHOP_BANNERS.all;
+  const heading = category?.name ?? (tone ? `${tone.name} outfits` : 'All outfits');
 
   return (
+    <>
+    <div className="silk on-navy relative hidden h-[270px] overflow-hidden text-ivory lg:block" style={{backgroundColor: banner.silk}}>
+      <Image src={banner.cut} alt="" loading="eager" sizes="420px" className="absolute right-[14%] top-5 h-[290%] w-auto max-w-none" />
+      <div className="wrap relative flex h-full items-center pb-6">
+        <h1 className="text-[clamp(64px,7vw,104px)] leading-none">{heading}</h1>
+      </div>
+      <span className="zari absolute inset-x-0 bottom-0" />
+    </div>
     <div className="wrap lg:grid lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-12 lg:pt-12 xl:gap-16">
       {/* Desktop filters */}
       <aside className="hidden lg:block">
@@ -130,9 +142,6 @@ export function Shop({category: categorySlug, tone: toneParam, focusSearch}: Sho
 
         <div className="flex items-center justify-between gap-6 py-1 text-sm text-plum lg:mb-7 lg:items-end lg:border-b lg:border-line lg:pb-4 lg:pt-0 lg:text-base">
           <div className="lg:flex lg:items-baseline lg:gap-4">
-            <h1 className="hidden text-[44px] leading-none text-navy lg:block">
-              {category?.name ?? (tone ? `${tone.name} outfits` : 'All outfits')}
-            </h1>
             <p aria-live="polite">{list.length} {list.length === 1 ? 'outfit' : 'outfits'}</p>
           </div>
           <select id="shop-sort" aria-label="Sort by" value={sort} onChange={(e) => setSort(e.target.value)} className="h-11 bg-transparent text-base font-medium text-navy">
@@ -157,5 +166,6 @@ export function Shop({category: categorySlug, tone: toneParam, focusSearch}: Sho
         )}
       </div>
     </div>
+    </>
   );
 }

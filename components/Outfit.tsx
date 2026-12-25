@@ -14,6 +14,7 @@ export function Outfit({id}: {id: string}) {
   const {addToBag} = useStore();
   const goBack = useGoBack('/shop');
   const [size, setSize] = useState(item.sizes[0] ?? NO_SIZE);
+  const [zoom, setZoom] = useState<string | null>(null);
   const category = CATEGORIES.find((c) => c.name === item.category);
   const similar = OUTFITS.filter((o) => o.id !== item.id)
     .sort((a, b) => Number(b.category === item.category) - Number(a.category === item.category))
@@ -32,13 +33,24 @@ export function Outfit({id}: {id: string}) {
 
       <div className="mx-auto max-w-[1180px] lg:grid lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-14 xl:gap-24">
         <div className="relative">
+          <div
+            className="lg:cursor-zoom-in lg:overflow-hidden lg:rounded-[4px]"
+            onPointerMove={(e) => {
+              if (e.pointerType !== 'mouse') return;
+              const box = e.currentTarget.getBoundingClientRect();
+              setZoom(`${((e.clientX - box.left) / box.width) * 100}% ${((e.clientY - box.top) / box.height) * 100}%`);
+            }}
+            onPointerLeave={() => setZoom(null)}
+          >
           <Image
             src={item.src}
             alt={item.alt}
             loading="eager"
-            sizes="(min-width: 1024px) 520px, 100vw"
-            className="h-[52svh] min-h-[320px] w-full bg-[#e3dbe0] object-cover object-[50%_8%] lg:aspect-[3/4] lg:h-[clamp(520px,calc(100svh-190px),720px)] lg:w-auto lg:max-w-[44vw] lg:rounded-[4px]"
+            sizes="(min-width: 1024px) 900px, 100vw"
+            className="h-[52svh] min-h-[320px] w-full bg-[#e3dbe0] object-cover object-[50%_8%] lg:aspect-[3/4] lg:h-[clamp(520px,calc(100svh-190px),720px)] lg:w-auto lg:max-w-[44vw] lg:transition-transform lg:duration-300"
+            style={zoom ? {transform: 'scale(2)', transformOrigin: zoom} : undefined}
           />
+          </div>
           <button type="button" onClick={goBack} aria-label="Go back" className="absolute left-3 top-[calc(10px+env(safe-area-inset-top))] grid size-11 place-items-center rounded-full bg-white/90 lg:hidden">
             <ArrowLeft size={21} />
           </button>

@@ -27,6 +27,8 @@ Everything is in `data/boutique.ts`: phone, address, timings, Instagram, Maps li
 - `price: null` shows "Ask price".
 - `sample: true` marks placeholder outfits with a generated photo and a made-up price. Replace these before going live.
 
+The home page hero, occasions and silk colours are in `data/looks.ts`. The hero models are cut-out photos (`assets/cut_*.webp`, transparent background).
+
 The bag sends the order to the shop on WhatsApp. No payment is taken on the site.
 
 ## Pages

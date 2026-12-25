@@ -48,6 +48,30 @@
   .btn-main { @apply bg-ruby text-ivory; }
   .btn-line { @apply border border-navy/30 text-navy; }
   .rail { @apply flex snap-x overflow-x-auto; scrollbar-width: none; }
+  /* Pleats of cloth over whatever background colour the element has */
+  .silk {
+    background-image:
+      linear-gradient(100deg, rgb(255 255 255 / 0.1), transparent 45%, rgb(0 0 0 / 0.22)),
+      repeating-linear-gradient(
+        91deg,
+        rgb(0 0 0 / 0.3) 0,
+        rgb(0 0 0 / 0.05) 11px,
+        rgb(255 255 255 / 0.17) 21px,
+        rgb(255 255 255 / 0.03) 29px,
+        rgb(0 0 0 / 0.16) 38px,
+        rgb(255 255 255 / 0.09) 50px,
+        rgb(0 0 0 / 0.3) 64px
+      );
+  }
+  /* Woven gold border. The light on it moves as the page scrolls. */
+  .zari {
+    display: block;
+    height: 26px;
+    background: linear-gradient(100deg, #a57c35, #d9b569 22%, #fff0c4 30%, #d9b569 38%, #a57c35 60%, #e3c27c 80%, #a57c35) 0 0 / 220% 100%;
+    mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='42'%20height='34'%3E%3Cpath%20fill-rule='evenodd'%20d='M0%208%20L7%200%20L14%208%20L21%200%20L28%208%20L35%200%20L42%208%20V10.5%20H0Z%20M0%2012.5H42V13.5H0Z%20M21%2015%20L28%2022%20L21%2029%20L14%2022Z%20M21%2018.6%20L17.6%2022%20L21%2025.4%20L24.4%2022Z%20M0%2017.5%20L4.5%2022%20L0%2026.5Z%20M42%2017.5%20L37.5%2022%20L42%2026.5Z%20M9.3%2020.6%20L10.7%2022%20L9.3%2023.4%20L7.9%2022Z%20M32.7%2020.6%20L34.1%2022%20L32.7%2023.4%20L31.3%2022Z%20M0%2030.5H42V31.5H0Z%20M0%2033H42V34H0Z'/%3E%3C/svg%3E") 0 0 / auto 100% repeat-x;
+    pointer-events: none;
+  }
+  .zari-dark { background: #7c5a22; }
   .rail::-webkit-scrollbar { display: none; }
 }
 
@@ -58,3 +82,25 @@
 }
 @keyframes from-right { from { translate: 60px 0; opacity: 0; } }
 @keyframes from-left { from { translate: -36px 0; opacity: 0; } }
+
+/* Light travelling along the gold thread */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .zari { animation: glint linear both; animation-timeline: view(); }
+  }
+}
+@keyframes glint { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* Hero: the word fades up behind the model as she steps in */
+.hero-look { visibility: hidden; opacity: 0; transition: opacity 0.5s ease, visibility 0s 0.5s; }
+.hero-look[data-on='true'] { visibility: visible; opacity: 1; transition: opacity 0.7s ease 0.15s, visibility 0s; }
+.hero-word { color: #f6f0e4; opacity: 0.94; }
+.hero-model { translate: var(--face) 0; filter: drop-shadow(0 18px 40px rgb(0 0 0 / 0.35)); }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-word { transition: letter-spacing 1.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .hero-look[data-on='false'] .hero-word { letter-spacing: 0.08em; }
+  .hero-model { transition: translate 1.1s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .hero-look[data-on='false'] .hero-model { translate: calc(var(--face) + 60px) 0; }
+  .hero-progress { animation: fill linear both; transform-origin: left; }
+}
+@keyframes fill { from { transform: scaleX(0); } }

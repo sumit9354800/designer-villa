@@ -7,7 +7,8 @@ import {Crest} from './Crest';
 export function Footer() {
   const link = 'inline-block py-1.5 text-ivory/80 hover:text-gold';
   return (
-    <footer className="on-navy mt-20 hidden bg-navy text-ivory lg:block">
+    <footer className="on-navy relative mt-28 hidden bg-navy pt-[26px] text-ivory lg:block">
+      <span className="zari absolute inset-x-0 top-0 rotate-180" />
       <div className="wrap grid grid-cols-[minmax(0,1.5fr)_auto_auto_minmax(280px,0.8fr)] gap-x-14 py-16 xl:gap-x-24">
         <div>
           <div className="flex items-center gap-4">

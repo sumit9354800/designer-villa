@@ -3,6 +3,7 @@
 import {ArrowLeft, Heart, Phone, Search, ShoppingBag} from 'lucide-react';
 import Link from 'next/link';
 import {usePathname} from 'next/navigation';
+import {useEffect, useState} from 'react';
 import {BOUTIQUE, CATEGORIES, TONES, toneSlug} from '@/data/boutique';
 import {useGoBack} from '@/lib/history';
 import {useStore} from '@/lib/store';
@@ -27,11 +28,19 @@ export function TopBar() {
   const goBack = useGoBack('/');
   const {saved, bagCount} = useStore();
   const isHome = path === '/';
+  const [atTop, setAtTop] = useState(true);
+
+  useEffect(() => {
+    const onScroll = () => setAtTop(window.scrollY < 60);
+    onScroll();
+    window.addEventListener('scroll', onScroll, {passive: true});
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
     // On phones the outfit screen has its own back button over the photo
     <header
-      className={`on-navy sticky top-0 z-30 bg-navy pt-[env(safe-area-inset-top)] text-ivory ${
+      className={`on-navy sticky top-0 z-30 bg-navy pt-[env(safe-area-inset-top)] text-ivory transition-colors duration-300 ${isHome && atTop ? 'lg:bg-transparent' : ''} ${
         path.startsWith('/outfit/') ? 'hidden lg:block' : ''
       }`}
     >

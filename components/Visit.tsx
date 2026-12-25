@@ -9,7 +9,7 @@ export function Visit() {
     {title: 'Directions', text: 'Open in Google Maps', href: BOUTIQUE.mapsUrl, Icon: Navigation},
   ];
   return (
-    <div className="lg:-mb-20 lg:grid lg:min-h-[620px] lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+    <div className="lg:-mb-28 lg:grid lg:min-h-[620px] lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
       <Image
         src={WINDOW_PHOTO.src}
         alt={WINDOW_PHOTO.alt}
