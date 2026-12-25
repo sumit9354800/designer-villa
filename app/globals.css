@@ -1,0 +1,60 @@
+@import "tailwindcss";
+@source "../components";
+
+/* Colours come from the shop's own signboard: navy board, ivory letters, gold crest. */
+@theme {
+  --color-navy: #141826;
+  --color-ivory: #f6f0e4;
+  --color-pearl: #f5f2f5;
+  --color-gold: #c6a15b;
+  --color-ruby: #a3142f;
+  --color-plum: #625b69;
+  --color-line: #ddd6de;
+  --font-display: "Marcellus", Georgia, serif;
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  /* Height of the bottom tab bar, used to keep content clear of it */
+  --tabs: calc(58px + env(safe-area-inset-bottom));
+}
+
+@layer base {
+  html {
+    background: var(--color-pearl);
+    color: var(--color-navy);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    color-scheme: light;
+    overflow-x: clip;
+  }
+  body {
+    overflow-x: clip;
+    overscroll-behavior-y: none;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  button, a, select { touch-action: manipulation; }
+  button { cursor: pointer; }
+  img { -webkit-user-drag: none; }
+  :focus-visible { outline: 2px solid var(--color-ruby); outline-offset: 2px; }
+  .on-navy :focus-visible { outline-color: var(--color-gold); }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1520px] px-4 lg:px-10 xl:px-14; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] px-5 text-[15px] font-semibold whitespace-nowrap active:opacity-80; }
+  .btn-main { @apply bg-ruby text-ivory; }
+  .btn-line { @apply border border-navy/30 text-navy; }
+  .rail { @apply flex snap-x overflow-x-auto; scrollbar-width: none; }
+  .rail::-webkit-scrollbar { display: none; }
+}
+
+/* Screens slide in like a phone app: forward from the right, back from the left */
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .go-forward { animation: from-right 0.26s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .go-back { animation: from-left 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+}
+@keyframes from-right { from { translate: 60px 0; opacity: 0; } }
+@keyframes from-left { from { translate: -36px 0; opacity: 0; } }
